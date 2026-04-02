@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Language Learning Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Language Learning Tracker</h1>
+
+    <!-- Stats -->
+    <div class="stats" id="stats">
+      <div class="stat-card"><span id="stat-total">0</span><label>Total</label></div>
+      <div class="stat-card new"><span id="stat-new">0</span><label>New</label></div>
+      <div class="stat-card learning"><span id="stat-learning">0</span><label>Learning</label></div>
+      <div class="stat-card mastered"><span id="stat-mastered">0</span><label>Mastered</label></div>
+      <div class="stat-card avg"><span id="stat-avg">0%</span><label>Avg Progress</label></div>
+    </div>
+
+    <!-- Add Word Form -->
+    <form id="add-form" class="card">
+      <h2>Add New Word</h2>
+      <div class="form-row">
+        <input type="text" id="word" placeholder="Word *" required />
+        <input type="text" id="language" placeholder="Language *" required />
+      </div>
+      <textarea id="description" placeholder="Description / definition / example sentence"></textarea>
+      <button type="submit">Add Word</button>
+    </form>
+
+    <!-- Filters -->
+    <div class="filters card">
+      <input type="text" id="search" placeholder="Search words..." />
+      <select id="filter-language">
+        <option value="">All Languages</option>
+      </select>
+      <select id="filter-status">
+        <option value="">All Status</option>
+        <option value="new">New</option>
+        <option value="learning">Learning</option>
+        <option value="mastered">Mastered</option>
+      </select>
+    </div>
+
+    <!-- Word List -->
+    <div id="word-list"></div>
+  </div>
+
+  <!-- Practice Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Log Practice Session</h3>
+      <p id="modal-word"></p>
+      <label>Score (0–100)</label>
+      <input type="number" id="modal-score" min="0" max="100" placeholder="e.g. 75" />
+      <textarea id="modal-note" placeholder="Optional note"></textarea>
+      <div class="modal-actions">
+        <button id="modal-submit">Save</button>
+        <button id="modal-cancel" class="secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
